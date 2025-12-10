@@ -75,7 +75,7 @@ namespace form.Pages
             var (token, expUtc) = await _resetEmail.EnviarResetAsync(
                 correoDestino: correo,
                 nombreMostrarFrom: "TuApp",
-                fromAddress: "onboarding@resend.dev", // cámbialo a tu remitente verificado en producción
+                fromAddress: "onboarding@resend.dev",
                 resetLinkBase: resetBase,
                 vigencia: TimeSpan.FromMinutes(30)
             );

@@ -28,11 +28,11 @@ namespace form.Services
             string correoDestino,
             string nombreMostrarFrom,
             string fromAddress,
-            Uri resetLinkBase,           // ej. https://tu-base-url/ResetPassword
-            TimeSpan? vigencia = null,   // p.ej. 30 min
+            Uri resetLinkBase,
+            TimeSpan? vigencia = null,
             CancellationToken ct = default)
         {
-            var token = GenerarTokenSeguro(); // base64url
+            var token = GenerarTokenSeguro();
             var expiraUtc = DateTime.UtcNow.Add(vigencia ?? TimeSpan.FromMinutes(30));
 
             // Componer URL final con token
@@ -58,7 +58,7 @@ namespace form.Services
 
                     var resp = await _resend.EmailSendAsync(msg, ct);
 
-                    // ✅ El ID del envío viene en Content (Guid), no en Id
+                    //  El ID del envío viene en Content (Guid), no en Id
                     Console.WriteLine($"[Resend] Email ID: {resp?.Content}");
 
                     _auditoria.Registrar(correoDestino, "PasswordResetCorreoEnviado", "Usuario", 0);

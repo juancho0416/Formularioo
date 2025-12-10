@@ -24,6 +24,7 @@ namespace form.Pages
         public int NotifCount { get; private set; }
         public bool IsAdmin { get; private set; }
 
+
         [TempData] public string? StatusMessage { get; set; }
 
         public void OnGet()

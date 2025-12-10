@@ -72,7 +72,7 @@ FROM Usuarios WHERE ResetToken = $t LIMIT 1;";
                 return Page();
             }
 
-            // Hash de nueva contraseña (manteniendo tu enfoque actual con SHA256)
+            // Hash de nueva contraseña (manteniendo SHA256)
             var hashed = HashPassword(Nueva);
 
             using (var up = cn.CreateCommand())

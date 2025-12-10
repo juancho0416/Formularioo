@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\form.csproj": {}
+    "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\form.csproj": {}
   },
   "projects": {
-    "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\form.csproj": {
+    "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\form.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\form.csproj",
+        "projectUniqueName": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\form.csproj",
         "projectName": "form",
-        "projectPath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\form.csproj",
+        "projectPath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\form.csproj",
         "packagesPath": "C:\\Users\\jmartinezg\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\obj\\",
+        "outputPath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

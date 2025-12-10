@@ -6,13 +6,13 @@
 @{
     ViewData["Title"] = "Panel de Administración";
 
-    // Claims (si tu AdminPanel ya usa [Authorize(Roles="Admin")], IsAdmin debería ser true)
+    // Claims (si AdminPanel ya usa [Authorize(Roles="Admin")], IsAdmin debería ser true)
     var esAdmin = Model.IsAdmin;
 
-    // Si tu autenticación pone el correo en Claims:
+    // si autenticación pone el correo en Claims:
     var usuarioCorreo = User?.Identity?.IsAuthenticated == true ? User.Identity.Name : null;
 
-    // Si prefieres la sesión (ojo: en tu código usas "correo" en minúsculas):
+
     // var usuarioCorreo = HttpContext.Session.GetString("correo");
 
     var rol = esAdmin ? "Admin" : "Usuario";
@@ -60,7 +60,7 @@
         <tbody>
             @foreach (var u in Model.Usuarios)
             {
-                var correoSesion = HttpContext.Session.GetString("correo"); // ojo: tu key es "correo" en minúsculas
+                var correoSesion = HttpContext.Session.GetString("correo"); // key es "correo" en minúsculas
                 var esMismo = string.Equals(correoSesion, u.Correo, StringComparison.OrdinalIgnoreCase);
                 var esAdminUsuario = string.Equals(u.Rol, "Administrador", StringComparison.OrdinalIgnoreCase);
 

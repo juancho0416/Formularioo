@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "IvL5d8apqMI=",
+  "dgSpecHash": "Yu9ZGH/Dt1w=",
   "success": true,
-  "projectFilePath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\formjuan\\form.csproj",
+  "projectFilePath": "C:\\Users\\jmartinezg\\OneDrive - Comisión Nacional de Energía\\Escritorio\\Nueva carpeta\\FormJuan\\form.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\jmartinezg\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\jmartinezg\\.nuget\\packages\\enums.net\\5.0.0\\enums.net.5.0.0.nupkg.sha512",
