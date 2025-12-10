@@ -19,16 +19,24 @@ namespace form.Pages
             _auditoria = auditoria;
             _svc = svc;
         }
+
+        // EXISTENTES
         public List<NotificacionItem> Items { get; set; } = new();
         public List<UsuarioRecord> Usuarios { get; set; } = new();
         public int NotifCount { get; private set; }
         public bool IsAdmin { get; private set; }
 
-
         [TempData] public string? StatusMessage { get; set; }
+
+        // === NUEVO: KPIs ===
+        public int PendientesTotal { get; private set; }
+        public int AprobadasHoy { get; private set; }
+        public int RechazadasHoy { get; private set; }
+        public int NotifsNoLeidas { get; private set; }
 
         public void OnGet()
         {
+            // Rol desde sesión (tu app usa "rol" con "Administrador")
             IsAdmin = HttpContext.Session.GetString("rol") == "Administrador";
             if (!IsAdmin)
             {
@@ -39,6 +47,7 @@ namespace form.Pages
             using var connection = new SqliteConnection("Data Source=usuarios.db");
             connection.Open();
 
+            // === Usuarios ===
             var cmd = connection.CreateCommand();
             cmd.CommandText = "SELECT Id, Nombre, Apellido, Correo, Rol FROM Usuarios ORDER BY Id DESC;";
             using var reader = cmd.ExecuteReader();
@@ -53,17 +62,60 @@ namespace form.Pages
                     Rol = reader.GetString(4)
                 });
             }
+
+            // === Notificaciones para el usuario actual ===
             var correo = HttpContext.Session.GetString("correo");
-            if (string.IsNullOrWhiteSpace(correo))
-                // return RedirectToPage("/Login");
-
+            if (!string.IsNullOrWhiteSpace(correo))
+            {
                 Items = _svc.ObtenerParaUsuario(correo);
+                NotifCount = _svc.ContarNoLeidas(correo);
+            }
+            else
+            {
+                // Si no hay correo en sesión, no consultamos Items/NotifCount
+                NotifCount = 0;
+            }
 
-            // Calcular el número de no leídas ANTES del return
-            NotifCount = _svc.ContarNoLeidas(correo);
+            // === KPIs ===
+            // Pendientes totales:
+            //  - SolicitudesEdicion.Estado='Pendiente'
+            //  - CambiosPendientes.Estado IN ('PENDIENTE','APROBADO_PARCIAL')
+            using (var kpiCmd = connection.CreateCommand())
+            {
+                kpiCmd.CommandText = @"
+                    SELECT
+                      (SELECT COUNT(*) FROM SolicitudesEdicion WHERE Estado='Pendiente')
+                    + (SELECT COUNT(*) FROM CambiosPendientes  WHERE Estado IN ('PENDIENTE','APROBADO_PARCIAL'));
+                ";
+                PendientesTotal = Convert.ToInt32(kpiCmd.ExecuteScalar());
+            }
 
-            // return Page();
+            // Aprobadas hoy (UTC). Si quieres local, cambia a date('now','localtime')
+            using (var kpiCmd = connection.CreateCommand())
+            {
+                kpiCmd.CommandText = @"
+                  SELECT
+                    (SELECT COUNT(*) FROM SolicitudesEdicion WHERE Estado='Aprobado' AND date(FechaRevision)=date('now'))
+                  + (SELECT COUNT(*) FROM CambiosPendientes  WHERE Estado='APROBADO' AND date(FechaAprobacion)=date('now'));
+                ";
+                AprobadasHoy = Convert.ToInt32(kpiCmd.ExecuteScalar());
+            }
+
+            // Rechazadas hoy
+            using (var kpiCmd = connection.CreateCommand())
+            {
+                kpiCmd.CommandText = @"
+                  SELECT
+                    (SELECT COUNT(*) FROM SolicitudesEdicion WHERE Estado='Rechazado' AND date(FechaRevision)=date('now'))
+                  + (SELECT COUNT(*) FROM CambiosPendientes  WHERE Estado='RECHAZADO' AND date(FechaRechazo)=date('now'));
+                ";
+                RechazadasHoy = Convert.ToInt32(kpiCmd.ExecuteScalar());
+            }
+
+            // Notifs no leídas (usuario actual)
+            NotifsNoLeidas = (!string.IsNullOrWhiteSpace(correo)) ? _svc.ContarNoLeidas(correo) : 0;
         }
+
         public IActionResult OnPostLeer(int id)
         {
             var correo = HttpContext.Session.GetString("correo");
@@ -73,6 +125,7 @@ namespace form.Pages
             _svc.MarcarLeida(id, correo);
             return RedirectToPage();
         }
+
         public IActionResult OnPostDelete(int id)
         {
             IsAdmin = HttpContext.Session.GetString("rol") == "Administrador";
@@ -84,7 +137,6 @@ namespace form.Pages
 
             using var connection = new SqliteConnection("Data Source=usuarios.db");
             connection.Open();
-
 
             // Obtener correo y rol del usuario a eliminar
             string correoTarget = "";
@@ -103,14 +155,14 @@ namespace form.Pages
                 rolTarget = reader.GetString(1);
             }
 
-            // Validación: no permitir borrar administradores
+            // No borrar administradores
             if (string.Equals(rolTarget, "Administrador", StringComparison.OrdinalIgnoreCase))
             {
                 StatusMessage = "No puedes eliminar cuentas con rol Administrador.";
                 return RedirectToPage();
             }
 
-            // Validación adicional: no permitir que un usuario se borre a sí mismo (aunque no sea admin)
+            // No permitir borrar su propia cuenta
             var correoSesion = HttpContext.Session.GetString("correo") ?? string.Empty;
             if (string.Equals(correoTarget, correoSesion, StringComparison.OrdinalIgnoreCase))
             {
@@ -118,7 +170,7 @@ namespace form.Pages
                 return RedirectToPage();
             }
 
-            // Si pasa reglas, proceder con borrado seguro (Formularios por Correo + Usuario)
+            // Borrado seguro
             using var tx = connection.BeginTransaction();
             int rowsAffected = 0;
             try
@@ -162,5 +214,4 @@ namespace form.Pages
         }
     }
 }
-
 

@@ -661,3 +661,4 @@ C:\Users\jmartinezg\OneDrive - Comisión Nacional de Energía\Escritorio\Nueva c
 C:\Users\jmartinezg\OneDrive - Comisión Nacional de Energía\Escritorio\Nueva carpeta\FormJuan\obj\Debug\net9.0\form.pdb
 C:\Users\jmartinezg\OneDrive - Comisión Nacional de Energía\Escritorio\Nueva carpeta\FormJuan\obj\Debug\net9.0\form.genruntimeconfig.cache
 C:\Users\jmartinezg\OneDrive - Comisión Nacional de Energía\Escritorio\Nueva carpeta\FormJuan\obj\Debug\net9.0\ref\form.dll
+C:\Users\jmartinezg\OneDrive - Comisión Nacional de Energía\Escritorio\Nueva carpeta\FormJuan\obj\Debug\net9.0\form.sourcelink.json

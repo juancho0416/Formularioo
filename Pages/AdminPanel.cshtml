@@ -45,6 +45,42 @@
             </span>
         </a>
     </div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted small">Pendientes totales</div>
+                    <div class="h4" id="kpiPendientesTotal">@Model.PendientesTotal</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted small">Aprobadas hoy</div>
+                    <div class="h4 text-success" id="kpiAprobadasHoy">@Model.AprobadasHoy</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted small">Rechazadas hoy</div>
+                    <div class="h4 text-danger" id="kpiRechazadasHoy">@Model.RechazadasHoy</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-muted small">Notificaciones no leídas</div>
+                    <div class="h4" id="kpiNotifsNoLeidas">@Model.NotifsNoLeidas</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 
     <table class="table table-striped table-sm">
         <thead>
@@ -166,7 +202,34 @@ else
             /* rojo cuando > 0 */
         }
     </style>
+    <script>
+        async function actualizarKpis() {
+            try {
+                const resp = await fetch('/api/kpis', { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+                if (!resp.ok) return;
+                const data = await resp.json();
+
+                setText('kpiPendientesTotal', data?.pendientesTotal);
+                setText('kpiAprobadasHoy', data?.aprobadasHoy);
+                setText('kpiRechazadasHoy', data?.rechazadasHoy);
+                setText('kpiNotifsNoLeidas', data?.notifsNoLeidas);
+            } catch (e) {
+                console.warn('No se pudo actualizar KPIs', e);
+            }
+        }
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el && typeof val === 'number') el.textContent = String(val);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            actualizarKpis();               // primer refresco
+            setInterval(actualizarKpis, 30000); // cada 30s
+        });
+    </script>
 }
+
+
 <div>
     <a asp-page="/Index" class="btn btn-danger">Volver</a>
 </div>
